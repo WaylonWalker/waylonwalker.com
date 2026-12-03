@@ -25,3 +25,4 @@ jinja: True
 1. [Obsess over quality.](https://x.com/jesseleite85/status/2071574906131673146)
 1. blocking others is a p0
 1. creating process is a cardinal sin
+1. The world is ran by humans who give a shit.
