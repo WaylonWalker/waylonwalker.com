@@ -6,6 +6,6 @@ published: true
 ---
 
 
-"shut up dude just build shit", best tweet of the year.
+"shut up dude just build shit", tweet of the year.
 
 https://x.com/kenwheeler/status/2129286315711549544
