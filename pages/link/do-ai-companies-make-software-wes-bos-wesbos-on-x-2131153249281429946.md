@@ -12,4 +12,4 @@ site_name: "X (formerly Twitter)"
 type: "article"
 ---
 
-It's interesting that every company seems to be toying with replacing every SAS with their own replacement, but every AI company is still rocking that same SAS.
+It's interesting that every company seems to be toying with replacing every SaaS with their own replacement, but every AI company is still rocking that same SaaS.
