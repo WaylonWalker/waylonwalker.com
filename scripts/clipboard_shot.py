@@ -24,9 +24,12 @@ from urllib.parse import unquote, urlparse, urlsplit, urlunsplit
 
 import requests
 
+from video_compat import is_video, transcode_h264
+
 DEFAULT_BASE_URL = "https://dropper.waylonwalker.com"
 DEFAULT_TEMPLATE = Path.home() / ".copier-templates" / "shots"
 CANONICAL_DROPPER_HOST = "dropper.waylonwalker.com"
+MAX_UPLOAD_BYTES = 100 * 1024 * 1024
 DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 FILENAME_DATE_PATTERNS = (
     re.compile(r"(?<!\d)(\d{4}-\d{2}-\d{2})[_T -](\d{2})[-:](\d{2})[-:](\d{2})(?!\d)"),
@@ -445,12 +448,38 @@ def main() -> int:
             all_tags = ["shots", *extra_tags]
             tags = ", ".join(extra_tags)
 
-            upload = upload_file(clipboard_image.path, args.base_url, args.token)
             media_kind = detect_media_kind(clipboard_image.path)
+            upload_source = clipboard_image.path
+            if is_video(upload_source):
+                missing_video_tools = require_commands("ffmpeg", "ffprobe")
+                if missing_video_tools:
+                    return fail(
+                        "Missing required command(s) for video compatibility: "
+                        + ", ".join(missing_video_tools)
+                    )
+                upload_source, original_codec = transcode_h264(
+                    clipboard_image.path, Path(tmp)
+                )
+                if upload_source.stat().st_size > MAX_UPLOAD_BYTES:
+                    return fail(
+                        "H.264 output exceeds Dropper's 100 MB upload limit. "
+                        "Use a smaller clip or resample and retry."
+                    )
+                if upload_source != clipboard_image.path:
+                    print(
+                        f"Transcoded {clipboard_image.path.name} from "
+                        f"{original_codec} to H.264."
+                    )
+
+            upload = upload_file(upload_source, args.base_url, args.token)
             media_id = resolve_dropper_media_id(
                 args.base_url,
                 args.token,
-                candidate_filenames=[clipboard_image.path.name, upload.filename],
+                candidate_filenames=[
+                    clipboard_image.path.name,
+                    upload_source.name,
+                    upload.filename,
+                ],
                 media_kind=media_kind,
             )
             if media_id is None:
@@ -480,7 +509,9 @@ def main() -> int:
         return fail(f"Dropper request failed: {exc}")
     except subprocess.CalledProcessError as exc:
         command = " ".join(str(part) for part in exc.cmd) if exc.cmd else "subprocess"
-        return fail(f"Command failed: {command}")
+        details = (exc.stderr or "").strip()
+        suffix = f": {details}" if details else ""
+        return fail(f"Command failed: {command}{suffix}")
     except KeyboardInterrupt:
         return fail("Cancelled.")
 
