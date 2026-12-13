@@ -7,11 +7,11 @@ tags:
   - hollow-knight-silksong
 published: True
 slug: shots/silksoar-bind
-image: https://dropper.waylonwalker.com/file/6fc79c2e-d507-4c2e-99e5-1fc1a01fc4e6.mp4
+image: https://dropper.waylonwalker.com/file/4f0b6560-9dc8-412e-8d0e-1ac5bb453d0f.mp4
 description: Silksoar Bind
 original: silksong-keebrun-silksoar-bind.mp4
 ---
 
-![Silksoar Bind](https://dropper.waylonwalker.com/file/6fc79c2e-d507-4c2e-99e5-1fc1a01fc4e6.mp4)
+![Silksoar Bind](https://dropper.waylonwalker.com/file/4f0b6560-9dc8-412e-8d0e-1ac5bb453d0f.mp4)
 
 > Silksoar Bind
