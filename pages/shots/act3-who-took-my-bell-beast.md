@@ -7,11 +7,11 @@ tags:
   - hollow-knight-silksong
 published: True
 slug: shots/act3-who-took-my-bell-beast
-image: https://dropper.waylonwalker.com/file/b46fe7e2-6d97-4a9b-8bb2-1dc87e0ac0c5.mp4
+image: https://dropper.waylonwalker.com/file/469e70a0-b06a-4a03-84d5-49968b80229f.mp4
 description: Act3 Who Took My Bell Beast
 original: silksong-keebrun-act3-who-took-my-bell-beast.mp4
 ---
 
-![Act3 Who Took My Bell Beast](https://dropper.waylonwalker.com/file/b46fe7e2-6d97-4a9b-8bb2-1dc87e0ac0c5.mp4)
+![Act3 Who Took My Bell Beast](https://dropper.waylonwalker.com/file/469e70a0-b06a-4a03-84d5-49968b80229f.mp4)
 
 > Act3 Who Took My Bell Beast

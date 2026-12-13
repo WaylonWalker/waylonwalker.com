@@ -7,11 +7,11 @@ tags:
   - hollow-knight-silksong
 published: True
 slug: shots/bell-beast-saves-us
-image: https://dropper.waylonwalker.com/file/b0194613-a17b-4bd4-8d08-fd450b496092.mp4
+image: https://dropper.waylonwalker.com/file/0768db1f-1287-483f-bf01-83f196aada8c.mp4
 description: Bell Beast Saves Us
 original: silksong-keebrun-bell-beast-saves-us.mp4
 ---
 
-![Bell Beast Saves Us](https://dropper.waylonwalker.com/file/b0194613-a17b-4bd4-8d08-fd450b496092.mp4)
+![Bell Beast Saves Us](https://dropper.waylonwalker.com/file/0768db1f-1287-483f-bf01-83f196aada8c.mp4)
 
 > Bell Beast Saves Us

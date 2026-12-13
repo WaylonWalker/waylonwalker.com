@@ -375,7 +375,7 @@ import-keebrun-shots *args='':
     set +a
 
     [ -n "${DROPPER_TOKEN:-}" ] || { printf '%s\n' 'Missing DROPPER_TOKEN in .env. Run: just shots-pat' >&2; exit 1; }
-    uv run scripts/import_keebrun_shots.py {{args}}
+    uv run scripts/import_keebrun_shots.py --transcode-h264 {{args}}
 
 import-skate-shots *args='':
     #!/usr/bin/env bash
