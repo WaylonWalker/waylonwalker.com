@@ -14,3 +14,9 @@ type: "article"
 
 
 These AI videos from [MOM](https://x.com/mom_agency_) are absolute bangers.
+
+![1b09a88b-a0de-44f0-8e93-5d5bb8bafce5.mp4](https://dropper.waylonwalker.com/file/1b09a88b-a0de-44f0-8e93-5d5bb8bafce5.mp4)
+Home AILone
+
+![366a5169-5427-48cf-b327-fdccf6ec8730.mp4](https://dropper.waylonwalker.com/file/366a5169-5427-48cf-b327-fdccf6ec8730.mp4)
+Move Fast and Steal Things
