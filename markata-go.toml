@@ -237,12 +237,12 @@ enabled = true
 [markata-go.media_link_chips.providers.listen]
 host = "listen.waylonwalker.com"
 label = "Listen"
-paths = ["/articles/"]
+routes = ["/articles/{hex16-32}"]
 
 [markata-go.media_link_chips.providers.brainrot]
 host = "brainrot.waylonwalker.com"
 label = "Brainrot"
-paths = ["/video/", "/boring"]
+routes = ["/video/{hex16}", "/boring"]
 
 [markata-go.encryption.private_tags]
 gratitude = "default"
