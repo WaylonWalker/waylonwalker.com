@@ -230,6 +230,20 @@ position = "before"
 
 # Mode: "js", "local", or "hosted" (default: "js")
 mode = "local"
+
+[markata-go.media_link_chips]
+enabled = true
+
+[markata-go.media_link_chips.providers.listen]
+host = "listen.waylonwalker.com"
+label = "Listen"
+routes = ["/articles/{hex16-32}"]
+
+[markata-go.media_link_chips.providers.brainrot]
+host = "brainrot.waylonwalker.com"
+label = "Brainrot"
+routes = ["/video/{hex16}", "/boring"]
+
 [markata-go.encryption.private_tags]
 gratitude = "default"
 family = "default"

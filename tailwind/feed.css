@@ -123,6 +123,47 @@
   @apply hidden;
 }
 
+/* Compact labels for the site's own reader and short-video links. */
+a[data-media-link-chip] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  max-width: 100%;
+  padding: 0.12em 0.55em;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  color: inherit;
+  line-height: 1.45;
+  text-decoration: none;
+  vertical-align: baseline;
+}
+
+a[data-media-link-chip]::before {
+  flex: none;
+  padding: 0.12em 0.45em;
+  border-radius: 999px;
+  background: rgba(0, 243, 255, 0.13);
+  color: #8cf8ff;
+  content: attr(data-media-link-chip-label);
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+a[data-media-link-chip="brainrot"]::before {
+  background: rgba(255, 196, 81, 0.14);
+  color: #ffd47d;
+}
+
+a[data-media-link-chip]:hover,
+a[data-media-link-chip]:focus-visible {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.09);
+}
+
 #posts .blog-post {
   @apply mx-0 max-w-full;
   @apply ring-4 ring-zinc-200;
