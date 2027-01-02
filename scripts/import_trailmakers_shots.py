@@ -11,13 +11,17 @@ from __future__ import annotations
 import argparse
 import mimetypes
 import re
+import shutil
 import sys
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit, urlunsplit
 
 import requests
+
+from video_compat import is_video, transcode_h264
 
 DEFAULT_SOURCE_DIR = Path(
     "/run/user/1000/gvfs/smb-share:server=192.168.1.168,share=waylon/"
@@ -373,6 +377,8 @@ def main() -> int:
                 print(f"  upload file: {upload_source.name}")
             if upload_note:
                 print(f"  upload choice: {upload_note}")
+            if is_video(upload_source):
+                print("  video: normalize to H.264 before upload when needed")
             print(f"  title: {meta.title}")
             print(f"  date to use: {meta.date_string}")
             print(f"  expected slug: {slug_value}")
@@ -385,7 +391,33 @@ def main() -> int:
             continue
 
         try:
-            image_url = upload_file(upload_source, args.base_url)
+            with TemporaryDirectory(prefix="trailmakers-shot-") as temp_dir:
+                prepared_source = upload_source
+                if is_video(upload_source):
+                    missing_video_tools = [
+                        tool
+                        for tool in ("ffmpeg", "ffprobe")
+                        if shutil.which(tool) is None
+                    ]
+                    if missing_video_tools:
+                        raise RuntimeError(
+                            "Missing required tools for video compatibility: "
+                            + ", ".join(missing_video_tools)
+                        )
+                    prepared_source, original_codec = transcode_h264(
+                        upload_source, Path(temp_dir)
+                    )
+                    if prepared_source.stat().st_size > MAX_UPLOAD_BYTES:
+                        raise ValueError(
+                            "H.264 output exceeds the 100 MB upload limit; "
+                            "prepare a smaller resample and retry"
+                        )
+                    if prepared_source != upload_source:
+                        print(
+                            f"transcoded {file_path.name} from "
+                            f"{original_codec} to H.264"
+                        )
+                image_url = upload_file(prepared_source, args.base_url)
             markdown = render_markdown(meta, image_url)
             meta.output_file.write_text(markdown, encoding="utf-8")
             existing_originals.add(file_path.name)
